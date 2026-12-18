@@ -1,42 +1,128 @@
 # finalproject
 
-Instructions and template for projects for 2026 HSPH BST260
+**Two public health datasets. Two questions about model choice.**
 
-Your project will be a working GitHub pages site that presents your
-interpretation of features of public health datasets.
+How is BMI related to systolic blood pressure among adults aged 40 and
+older? How does drinking-water system type relate to the size of a
+reported disease outbreak? This BST260 project uses NHANES teaching data
+and a CDC outbreak surveillance snapshot to explore these questions with
+descriptive summaries, visualizations, and reproducible statistical
+models. Each analysis explains where the data came from, which records
+were included, what the models suggest, and where the conclusions are
+uncertain.
 
-Please see
-[instructions](https://vjcitn.github.io/bst260project-template/articles/instructions.html)
-to set up the infrastructure for your project and to learn about
-available datasets
+**Review status:** This is a substantial AI-assisted draft. Read the [AI
+disclosure](https://elnchen.github.io/finalproject/articles/ai-disclosure.html)
+and [review
+checklist](https://elnchen.github.io/finalproject/REVIEW_BEFORE_SUBMISSION.md)
+before using it for a course submission. Student review and
+teaching-team acceptance of this assistance are not claimed.
 
-Please see [project suggestion
-text](https://vjcitn.github.io/bst260project-template/articles/stubs.html)
-for some suggestions of how you might proceed with project work on
-selected datasets. More content will be added to this page in the near
-future.
+## BMI and blood pressure
+
+Among **2,742 unique participants aged 40+** with complete analysis
+variables, the adjusted linear association is **0.138 mmHg higher
+systolic blood pressure per BMI unit** (HC3 95% interval 0.020–0.255). A
+three-degree-of-freedom natural spline offers little improvement in AIC
+over the linear BMI model. Exploratory sex interactions and influential
+observations show why one fitted curve is only a partial description of
+the data. These unweighted teaching-sample results are observational
+associations.
+
+![Adjusted BMI curves with pointwise uncertainty
+intervals](reference/figures/nhanes-overview.png)
+
+Adjusted BMI curves with pointwise uncertainty intervals
+
+[Read the NHANES analysis
+→](https://elnchen.github.io/finalproject/articles/nhanes_analysis.html)
+
+## Water systems and outbreak size
+
+The CDC file mixes several transmission modes. Restricting it to **782
+reported drinking-water outbreaks** with a single community or
+individual/private system and known state region creates the comparison
+used here. Illness counts vary enormously: one outbreak reports 403,000
+illnesses. Poisson regression is severely overdispersed.
+Negative-binomial regression fits better, but still has important
+diagnostic limitations; its adjusted community/private mean-count ratio
+is **1.26** (model-based 95% interval 0.87–1.83). Conditioning
+additionally on recorded etiology changes the comparison substantially,
+so the evidence does not support a simple, stable claim about system
+type. These are outbreak-size comparisons, not population incidence or
+causal effects.
+
+![Distribution of reported outbreak sizes by water system on a
+logarithmic scale](reference/figures/waterborne-overview.png)
+
+Distribution of reported outbreak sizes by water system on a logarithmic
+scale
+
+[Read the waterborne analysis
+→](https://elnchen.github.io/finalproject/articles/waterborne_analysis.html)
+
+## Explore and reproduce
+
+- [Original proposal and motivating
+  references](https://elnchen.github.io/finalproject/articles/proposal.html)
+- [Data provenance, computing environment and reproduction
+  instructions](https://elnchen.github.io/finalproject/articles/reproducibility.html)
+- [R function and data
+  reference](https://elnchen.github.io/finalproject/reference/index.html)
+- [Source code](https://github.com/elnchen/finalproject) and
+  [Issues](https://github.com/elnchen/finalproject/issues)
+
+From the repository root, run `Rscript reproduce.R` to regenerate
+results and figures, then `Rscript build-site.R` to rebuild the pkgdown
+site in `docs/`. Dependencies are listed in DESCRIPTION. The analyses
+use frozen inputs and report exclusions, uncertainty, diagnostics, and
+sensitivity analyses.
+
+The BMI question is motivated by [Neter et al.’s weight-reduction
+meta-analysis](https://doi.org/10.1161/01.HYP.0000094221.86888.AE). The
+outbreak question is motivated by [CDC drinking-water
+surveillance](https://www.cdc.gov/mmwr/volumes/73/ss/ss7301a1.htm).
+These sources provide context; this project’s findings come from its own
+reproducible computations.
 
 # Package index
 
 ## All functions
 
-- [`cdcfiremort`](https://github.com/vjcitn/bst260project-template/reference/cdcfiremort.md)
-  : data from CDC on rates of mortality by firearm by state by year
-- [`cdcmurd`](https://github.com/vjcitn/bst260project-template/reference/cdcmurd.md)
-  : data from CDC on homicide rates by state by year
-- [`gunleg`](https://github.com/vjcitn/bst260project-template/reference/gunleg.md)
-  : data from RAND corporation on historical record of state
-  legislatures actions on firearms control
-- [`waterborne`](https://github.com/vjcitn/bst260project-template/reference/waterborne.md)
-  : data from CDC on waterborne and foodborne illness events
+- [`clean_waterborne()`](https://elnchen.github.io/finalproject/reference/clean_waterborne.md)
+  : Make the CDC outbreak list rectangular without imputing missing
+  fields
+- [`fit_nhanes_models()`](https://elnchen.github.io/finalproject/reference/fit_nhanes_models.md)
+  : Fit linear and natural-spline BMI models on identical complete cases
+- [`fit_waterborne_models()`](https://elnchen.github.io/finalproject/reference/fit_waterborne_models.md)
+  : Fit stable Poisson and negative binomial outbreak-size working
+  models
+- [`predict_nhanes()`](https://elnchen.github.io/finalproject/reference/predict_nhanes.md)
+  : Predict case-mix-standardized systolic blood pressure across BMI
+- [`prepare_nhanes()`](https://elnchen.github.io/finalproject/reference/prepare_nhanes.md)
+  : Prepare a participant-level NHANES teaching cohort
+- [`waterborne`](https://elnchen.github.io/finalproject/reference/waterborne.md)
+  : CDC outbreak surveillance snapshot used in BST260
+- [`waterborne_cohort()`](https://elnchen.github.io/finalproject/reference/waterborne_cohort.md)
+  : Select comparable single-system drinking water outbreaks
+- [`waterborne_sensitivity()`](https://elnchen.github.io/finalproject/reference/waterborne_sensitivity.md)
+  : Assess the influence of the largest reported drinking water
+  outbreaks
 
 # Articles
 
-### All vignettes
+### Public health analyses
 
-- [Instructions for BST260 projects,
-  2026](https://github.com/vjcitn/bst260project-template/articles/instructions.md):
+- [BMI and systolic blood pressure after age
+  40](https://elnchen.github.io/finalproject/articles/nhanes_analysis.md):
+- [Water systems and the size of reported drinking water
+  outbreaks](https://elnchen.github.io/finalproject/articles/waterborne_analysis.md):
+
+### Project documentation
+
 - [BST260 Final Project
-  Proposal](https://github.com/vjcitn/bst260project-template/articles/proposal.md):
-- [Stubs for BST260 projects,
-  2026](https://github.com/vjcitn/bst260project-template/articles/stubs.md):
+  Proposal](https://elnchen.github.io/finalproject/articles/proposal.md):
+- [Reproduction and data
+  provenance](https://elnchen.github.io/finalproject/articles/reproducibility.md):
+- [AI assistance and review
+  status](https://elnchen.github.io/finalproject/articles/ai-disclosure.md):

@@ -104,3 +104,49 @@ pkgdown website on GitHub Pages.
 Model: ChatGPT Prompt: Provide some examples of reference ideas; Are
 those ideas plausible; check grammar of my proposal and refine my
 language
+
+## Literature context added December 18, 2026
+
+The original plan above is retained. A meta-analysis of randomized
+trials connecting weight reduction with blood pressure motivates the BMI
+question ([Neter et al. 2003](#ref-neter2003)), although this project’s
+cross-sectional association cannot reproduce a trial’s causal effect.
+CDC surveillance of drinking-water outbreaks motivates comparing
+reported outbreak sizes across water systems and emphasizes voluntary
+reporting and etiologic differences ([Kunz et al. 2024](#ref-kunz2024)).
+These references were added during implementation, not claimed to have
+informed the original November proposal.
+
+## Implementation assistance addendum, December 18, 2026
+
+OpenAI Codex (GPT-6 as identified in this session; exact deployment
+variant unavailable) assisted substantially with code, statistical
+implementation, writing, validation, and the website. The original
+implementation request was:
+
+> I am gonna finish my final projects and here’s some requirement(not
+> all of them are for final projects, you should extract the requirement
+> for it), and my own repo with my proposal is here, you should
+> sumamrize what I need to do and them actually do the
+> projects<https://github.com/elnchen/finalproject>
+
+The [full
+disclosure](https://elnchen.github.io/finalproject/articles/ai-disclosure.md)
+records the scope and scoped work instructions. The course prohibits
+global “produce a project” prompts, so this remains a draft requiring
+student review and teaching-team clarification; disclosure alone does
+not establish compliance. The earlier ChatGPT disclosure above has not
+been replaced with the broader current assistance.
+
+## References
+
+Kunz, Jasen M., Hannah Lawinger, Shanna Miko, et al. 2024. “Surveillance
+of Waterborne Disease Outbreaks Associated with Drinking Water—United
+States, 2015–2020.” *MMWR Surveillance Summaries* 73 (1): 1–23.
+<https://doi.org/10.15585/mmwr.ss7301a1>.
+
+Neter, Judith E., Bianca E. Stam, Frans J. Kok, Diederick E. Grobbee,
+and Johanna M. Geleijnse. 2003. “Influence of Weight Reduction on Blood
+Pressure: A Meta-Analysis of Randomized Controlled Trials.”
+*Hypertension* 42 (5): 878–84.
+<https://doi.org/10.1161/01.HYP.0000094221.86888.AE>.

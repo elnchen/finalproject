@@ -1,0 +1,19 @@
+Frozen NHANES teaching-data analysis extract
+Source package: NHANES
+Source package version: 2.1.0
+Source object: NHANES (not NHANESraw)
+Source URL: https://CRAN.R-project.org/package=NHANES
+Package author: Randall Pruim
+Source package license: GPL (>= 2)
+Original data: CDC/NCHS NHANES 2009-2010 and 2011-2012, adapted and resampled for teaching
+Original source object dimensions: 10000 rows x 76 columns
+Snapshot dimensions: 10000 rows x 10 columns
+Snapshot columns: ID, SurveyYr, Gender, Age, Race1, BMI, BPSysAve, Smoke100, SmokeNow, BMI_WHO
+BMI_WHO is retained as source category metadata; analysis derives categories from continuous BMI.
+Export date: 2026-12-18
+RDS format version: 2; compression: xz
+Snapshot MD5: 5e307900ff030f438b6b34c55ff39d0b
+Extraction: NHANES[c('ID','SurveyYr','Gender','Age','Race1','BMI','BPSysAve','Smoke100','SmokeNow','BMI_WHO')]
+Attributes NHANES_version and source_object record source identity.
+No filtering, deduplication, recoding, imputation, or synthetic observations were applied in this snapshot.
+Important: this is a resampled educational dataset, not a research database. Do not interpret this package analysis as national or design-based inference.

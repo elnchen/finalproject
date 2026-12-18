@@ -1,4 +1,44 @@
-url: https://github.com/vjcitn/bst260project-template
+url: https://elnchen.github.io/finalproject/
+destination: docs
 template:
   bootstrap: 5
-
+  bslib:
+    primary: "#18665D"
+    base_font: "system-ui"
+navbar:
+  structure:
+    left: [intro, articles, reference]
+    right: [search, github]
+  components:
+    intro:
+      text: Overview
+      href: index.html
+    articles:
+      text: Analyses
+      menu:
+        - text: BMI and blood pressure
+          href: articles/nhanes_analysis.html
+        - text: Water systems and outbreak size
+          href: articles/waterborne_analysis.html
+        - text: Original proposal
+          href: articles/proposal.html
+        - text: Reproduction and review
+          href: articles/reproducibility.html
+        - text: AI assistance disclosure
+          href: articles/ai-disclosure.html
+articles:
+  - title: Public health analyses
+    navbar: ~
+    contents:
+      - nhanes_analysis
+      - waterborne_analysis
+  - title: Project documentation
+    navbar: ~
+    contents:
+      - proposal
+      - reproducibility
+      - ai-disclosure
+footer:
+  structure:
+    left: developed_by
+    right: built_with
