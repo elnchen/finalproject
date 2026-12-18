@@ -10,7 +10,8 @@
 <link href="deps/bootstrap-5.3.1/bootstrap.min.css" rel="stylesheet">
 <script src="deps/bootstrap-5.3.1/bootstrap.bundle.min.js"></script><link href="deps/font-awesome-6.4.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.4.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Statistical Analysis of Public Health Outcomes">
+<script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><link href="extra.css" rel="stylesheet">
+<meta property="og:title" content="Statistical Analysis of Public Health Outcomes">
 <meta name="description" content="This package investigates public health outcomes using NHANES and CDC waterborne disease outbreak data. It examines the association between BMI and systolic blood pressure among adults aged 40 and older using linear and spline regression. It also investigates the relationship between water system type and outbreak size using Poisson and negative binomial regression. The project emphasizes data visualization, statistical modeling, and reproducible analysis.">
 <meta property="og:description" content="This package investigates public health outcomes using NHANES and CDC waterborne disease outbreak data. It examines the association between BMI and systolic blood pressure among adults aged 40 and older using linear and spline regression. It also investigates the relationship between water system type and outbreak size using Poisson and negative binomial regression. The project emphasizes data visualization, statistical modeling, and reproducible analysis.">
 </head>
@@ -22,7 +23,7 @@
 
     <a class="navbar-brand me-2" href="index.html">finalproject</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.3</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -31,15 +32,18 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
-<li class="nav-item"><a class="nav-link" href="reference/index.html">Reference</a></li>
+<li class="active nav-item"><a class="nav-link" href="index.html">Overview</a></li>
 <li class="nav-item dropdown">
-  <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="articles/instructions.html">Instructions for BST260 projects, 2026</a></li>
-    <li><a class="dropdown-item" href="articles/proposal.html">BST260 Final Project Proposal</a></li>
-    <li><a class="dropdown-item" href="articles/stubs.html">Stubs for BST260 projects, 2026</a></li>
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-analyses" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Analyses</button>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-analyses">
+<li><a class="dropdown-item" href="articles/nhanes_analysis.html">BMI and blood pressure</a></li>
+    <li><a class="dropdown-item" href="articles/waterborne_analysis.html">Water systems and outbreak size</a></li>
+    <li><a class="dropdown-item" href="articles/proposal.html">Original proposal</a></li>
+    <li><a class="dropdown-item" href="articles/reproducibility.html">Reproduction and review</a></li>
+    <li><a class="dropdown-item" href="articles/ai-disclosure.html">AI assistance disclosure</a></li>
   </ul>
 </li>
+<li class="nav-item"><a class="nav-link" href="reference/index.html">Reference</a></li>
       </ul>
 <ul class="navbar-nav">
 <li class="nav-item"><form class="form-inline" role="search">
@@ -56,10 +60,41 @@
   <main id="main" class="col-md-9"><div class="section level1">
 <div class="page-header"><h1 id="finalproject">finalproject<a class="anchor" aria-label="anchor" href="#finalproject"></a>
 </h1></div>
-<p>Instructions and template for projects for 2026 HSPH BST260</p>
-<p>Your project will be a working GitHub pages site that presents your interpretation of features of public health datasets.</p>
-<p>Please see <a href="https://vjcitn.github.io/bst260project-template/articles/instructions.html" class="external-link">instructions</a> to set up the infrastructure for your project and to learn about available datasets</p>
-<p>Please see <a href="https://vjcitn.github.io/bst260project-template/articles/stubs.html" class="external-link">project suggestion text</a> for some suggestions of how you might proceed with project work on selected datasets. More content will be added to this page in the near future.</p>
+<p><strong>Two public health datasets. Two questions about model choice.</strong></p>
+<p>How is BMI related to systolic blood pressure among adults aged 40 and older? How does drinking-water system type relate to the size of a reported disease outbreak? This BST260 project uses NHANES teaching data and a CDC outbreak surveillance snapshot to explore these questions with descriptive summaries, visualizations, and reproducible statistical models. Each analysis explains where the data came from, which records were included, what the models suggest, and where the conclusions are uncertain.</p>
+<p><strong>Review status:</strong> This is a substantial AI-assisted draft. Read the <a href="https://elnchen.github.io/finalproject/articles/ai-disclosure.html">AI disclosure</a> and <a href="REVIEW_BEFORE_SUBMISSION.html">review checklist</a> before using it for a course submission. Student review and teaching-team acceptance of this assistance are not claimed.</p>
+<div class="section level2">
+<h2 id="bmi-and-blood-pressure">BMI and blood pressure<a class="anchor" aria-label="anchor" href="#bmi-and-blood-pressure"></a>
+</h2>
+<p>Among <strong>2,742 unique participants aged 40+</strong> with complete analysis variables, the adjusted linear association is <strong>0.138 mmHg higher systolic blood pressure per BMI unit</strong> (HC3 95% interval 0.020–0.255). A three-degree-of-freedom natural spline offers little improvement in AIC over the linear BMI model. Exploratory sex interactions and influential observations show why one fitted curve is only a partial description of the data. These unweighted teaching-sample results are observational associations.</p>
+<div class="float">
+<img src="reference/figures/nhanes-overview.png" alt="Adjusted BMI curves with pointwise uncertainty intervals"><div class="figcaption">Adjusted BMI curves with pointwise uncertainty intervals</div>
+</div>
+<p><a href="https://elnchen.github.io/finalproject/articles/nhanes_analysis.html">Read the NHANES analysis →</a></p>
+</div>
+<div class="section level2">
+<h2 id="water-systems-and-outbreak-size">Water systems and outbreak size<a class="anchor" aria-label="anchor" href="#water-systems-and-outbreak-size"></a>
+</h2>
+<p>The CDC file mixes several transmission modes. Restricting it to <strong>782 reported drinking-water outbreaks</strong> with a single community or individual/private system and known state region creates the comparison used here. Illness counts vary enormously: one outbreak reports 403,000 illnesses. Poisson regression is severely overdispersed. Negative-binomial regression fits better, but still has important diagnostic limitations; its adjusted community/private mean-count ratio is <strong>1.26</strong> (model-based 95% interval 0.87–1.83). Conditioning additionally on recorded etiology changes the comparison substantially, so the evidence does not support a simple, stable claim about system type. These are outbreak-size comparisons, not population incidence or causal effects.</p>
+<div class="float">
+<img src="reference/figures/waterborne-overview.png" alt="Distribution of reported outbreak sizes by water system on a logarithmic scale"><div class="figcaption">Distribution of reported outbreak sizes by water system on a logarithmic scale</div>
+</div>
+<p><a href="https://elnchen.github.io/finalproject/articles/waterborne_analysis.html">Read the waterborne analysis →</a></p>
+</div>
+<div class="section level2">
+<h2 id="explore-and-reproduce">Explore and reproduce<a class="anchor" aria-label="anchor" href="#explore-and-reproduce"></a>
+</h2>
+<ul>
+<li><a href="https://elnchen.github.io/finalproject/articles/proposal.html">Original proposal and motivating references</a></li>
+<li><a href="https://elnchen.github.io/finalproject/articles/reproducibility.html">Data provenance, computing environment and reproduction instructions</a></li>
+<li><a href="https://elnchen.github.io/finalproject/reference/index.html">R function and data reference</a></li>
+<li>
+<a href="https://github.com/elnchen/finalproject" class="external-link">Source code</a> and <a href="https://github.com/elnchen/finalproject/issues" class="external-link">Issues</a>
+</li>
+</ul>
+<p>From the repository root, run <code>Rscript reproduce.R</code> to regenerate results and figures, then <code>Rscript build-site.R</code> to rebuild the pkgdown site in <code>docs/</code>. Dependencies are listed in DESCRIPTION. The analyses use frozen inputs and report exclusions, uncertainty, diagnostics, and sensitivity analyses.</p>
+<p>The BMI question is motivated by <a href="https://doi.org/10.1161/01.HYP.0000094221.86888.AE" class="external-link">Neter et al.’s weight-reduction meta-analysis</a>. The outbreak question is motivated by <a href="https://www.cdc.gov/mmwr/volumes/73/ss/ss7301a1.htm" class="external-link">CDC drinking-water surveillance</a>. These sources provide context; this project’s findings come from its own reproducible computations.</p>
+</div>
 </div>
   </main><aside class="col-md-3"><div class="links">
 <h2 data-toc-skip>Links</h2>
@@ -72,7 +107,8 @@
 <div class="license">
 <h2 data-toc-skip>License</h2>
 <ul class="list-unstyled">
-<li><a href="https://www.r-project.org/Licenses/Artistic-2.0" class="external-link">Artistic-2.0</a></li>
+<li><a href="LICENSE.html">Full license</a></li>
+<li><small>GPL (&gt;= 2)</small></li>
 </ul>
 </div>
 
@@ -87,7 +123,7 @@
 <div class="developers">
 <h2 data-toc-skip>Developers</h2>
 <ul class="list-unstyled">
-<li>Yufei Chen <br><small class="roles"> Author, maintainer </small> <a href="https://orcid.org/0000-0002-1825-0097" target="orcid.widget" aria-label="ORCID" class="external-link"><span class="fab fa-orcid orcid" aria-hidden="true"></span></a>  </li>
+<li>Yufei Chen <br><small class="roles"> Author, maintainer </small>   </li>
 </ul>
 </div>
 

@@ -2,3 +2,12 @@
 .Rhistory
 .RData
 .Ruserdata
+.local-library/
+.check/
+*.Rcheck/
+*.tar.gz
+.quarto/
+.DS_Store
+vignettes/*_files/
+vignettes/*.html
+vignettes/*.md

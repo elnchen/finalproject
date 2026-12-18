@@ -1,10 +1,17 @@
 # Articles
 
-### All vignettes
+### Public health analyses
 
-- [Instructions for BST260 projects,
-  2026](https://github.com/vjcitn/bst260project-template/articles/instructions.md):
+- [BMI and systolic blood pressure after age
+  40](https://elnchen.github.io/finalproject/articles/nhanes_analysis.md):
+- [Water systems and the size of reported drinking water
+  outbreaks](https://elnchen.github.io/finalproject/articles/waterborne_analysis.md):
+
+### Project documentation
+
 - [BST260 Final Project
-  Proposal](https://github.com/vjcitn/bst260project-template/articles/proposal.md):
-- [Stubs for BST260 projects,
-  2026](https://github.com/vjcitn/bst260project-template/articles/stubs.md):
+  Proposal](https://elnchen.github.io/finalproject/articles/proposal.md):
+- [Reproduction and data
+  provenance](https://elnchen.github.io/finalproject/articles/reproducibility.md):
+- [AI assistance and review
+  status](https://elnchen.github.io/finalproject/articles/ai-disclosure.md):
