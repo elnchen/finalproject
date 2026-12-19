@@ -1,9 +1,0 @@
-"stage","n"
-"Input teaching rows",10000
-"Repeated ID rows removed",3221
-"Unique participants",6779
-"Missing age",0
-"Younger than minimum age",3900
-"Age-eligible participants",2879
-"Incomplete model records removed",137
-"Primary complete cases",2742

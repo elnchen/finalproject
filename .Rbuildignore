@@ -7,12 +7,10 @@
 ^\.check$
 ^.*\.Rcheck$
 ^.*\.tar\.gz$
-^PROJECT_REQUIREMENTS\.md$
-^REVIEW_BEFORE_SUBMISSION\.md$
 ^build-site\.R$
 ^reproduce\.R$
 ^\.quarto$
 ^vignettes/\.quarto$
+^vignettes/.*_files$
 ^\.git$
-^pkgdown$
 ^LICENSE\.md$

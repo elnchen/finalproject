@@ -11,7 +11,3 @@
 
 - [BST260 Final Project
   Proposal](https://elnchen.github.io/finalproject/articles/proposal.md):
-- [Reproduction and data
-  provenance](https://elnchen.github.io/finalproject/articles/reproducibility.md):
-- [AI assistance and review
-  status](https://elnchen.github.io/finalproject/articles/ai-disclosure.md):

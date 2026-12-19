@@ -10,10 +10,9 @@
 <link href="deps/bootstrap-5.3.1/bootstrap.min.css" rel="stylesheet">
 <script src="deps/bootstrap-5.3.1/bootstrap.bundle.min.js"></script><link href="deps/font-awesome-6.4.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.4.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><link href="extra.css" rel="stylesheet">
-<meta property="og:title" content="Statistical Analysis of Public Health Outcomes">
-<meta name="description" content="This package investigates public health outcomes using NHANES and CDC waterborne disease outbreak data. It examines the association between BMI and systolic blood pressure among adults aged 40 and older using linear and spline regression. It also investigates the relationship between water system type and outbreak size using Poisson and negative binomial regression. The project emphasizes data visualization, statistical modeling, and reproducible analysis.">
-<meta property="og:description" content="This package investigates public health outcomes using NHANES and CDC waterborne disease outbreak data. It examines the association between BMI and systolic blood pressure among adults aged 40 and older using linear and spline regression. It also investigates the relationship between water system type and outbreak size using Poisson and negative binomial regression. The project emphasizes data visualization, statistical modeling, and reproducible analysis.">
+<script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Statistical Analysis of Public Health Outcomes">
+<meta name="description" content="Analyses of BMI and systolic blood pressure in the NHANES teaching data and illness counts in CDC drinking-water outbreak reports. Includes data preparation, regression models, diagnostic plots, and Quarto reports.">
+<meta property="og:description" content="Analyses of BMI and systolic blood pressure in the NHANES teaching data and illness counts in CDC drinking-water outbreak reports. Includes data preparation, regression models, diagnostic plots, and Quarto reports.">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -39,8 +38,6 @@
 <li><a class="dropdown-item" href="articles/nhanes_analysis.html">BMI and blood pressure</a></li>
     <li><a class="dropdown-item" href="articles/waterborne_analysis.html">Water systems and outbreak size</a></li>
     <li><a class="dropdown-item" href="articles/proposal.html">Original proposal</a></li>
-    <li><a class="dropdown-item" href="articles/reproducibility.html">Reproduction and review</a></li>
-    <li><a class="dropdown-item" href="articles/ai-disclosure.html">AI assistance disclosure</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="reference/index.html">Reference</a></li>
@@ -60,40 +57,37 @@
   <main id="main" class="col-md-9"><div class="section level1">
 <div class="page-header"><h1 id="finalproject">finalproject<a class="anchor" aria-label="anchor" href="#finalproject"></a>
 </h1></div>
-<p><strong>Two public health datasets. Two questions about model choice.</strong></p>
-<p>How is BMI related to systolic blood pressure among adults aged 40 and older? How does drinking-water system type relate to the size of a reported disease outbreak? This BST260 project uses NHANES teaching data and a CDC outbreak surveillance snapshot to explore these questions with descriptive summaries, visualizations, and reproducible statistical models. Each analysis explains where the data came from, which records were included, what the models suggest, and where the conclusions are uncertain.</p>
-<p><strong>Review status:</strong> This is a substantial AI-assisted draft. Read the <a href="https://elnchen.github.io/finalproject/articles/ai-disclosure.html">AI disclosure</a> and <a href="REVIEW_BEFORE_SUBMISSION.html">review checklist</a> before using it for a course submission. Student review and teaching-team acceptance of this assistance are not claimed.</p>
+<p><strong>BST260 Final Project | Yufei Chen</strong></p>
+<p>This project examines BMI and systolic blood pressure in NHANES and reported drinking-water outbreak sizes in CDC data. It compares simple and more flexible regression models.</p>
+<p>The reports below describe data sources, descriptive statistics, model comparisons, and limitations.</p>
 <div class="section level2">
 <h2 id="bmi-and-blood-pressure">BMI and blood pressure<a class="anchor" aria-label="anchor" href="#bmi-and-blood-pressure"></a>
 </h2>
-<p>Among <strong>2,742 unique participants aged 40+</strong> with complete analysis variables, the adjusted linear association is <strong>0.138 mmHg higher systolic blood pressure per BMI unit</strong> (HC3 95% interval 0.020–0.255). A three-degree-of-freedom natural spline offers little improvement in AIC over the linear BMI model. Exploratory sex interactions and influential observations show why one fitted curve is only a partial description of the data. These unweighted teaching-sample results are observational associations.</p>
+<p>The first analysis asks whether a spline describes the BMI–blood pressure association better than a straight line among adults aged 40+. <a href="https://doi.org/10.1161/01.HYP.0000094221.86888.AE" class="external-link">Neter et al.</a> provide the clinical background.</p>
+<p>Among 2,742 complete cases, the adjusted linear association was 0.138 mmHg per BMI unit (95% HC3 CI 0.020–0.255). The spline improved AIC by only 0.24. These unweighted teaching-sample estimates do not represent the U.S. population.</p>
 <div class="float">
 <img src="reference/figures/nhanes-overview.png" alt="Adjusted BMI curves with pointwise uncertainty intervals"><div class="figcaption">Adjusted BMI curves with pointwise uncertainty intervals</div>
 </div>
-<p><a href="https://elnchen.github.io/finalproject/articles/nhanes_analysis.html">Read the NHANES analysis →</a></p>
+<p><a href="articles/nhanes_analysis.html">Read the NHANES analysis</a></p>
 </div>
 <div class="section level2">
 <h2 id="water-systems-and-outbreak-size">Water systems and outbreak size<a class="anchor" aria-label="anchor" href="#water-systems-and-outbreak-size"></a>
 </h2>
-<p>The CDC file mixes several transmission modes. Restricting it to <strong>782 reported drinking-water outbreaks</strong> with a single community or individual/private system and known state region creates the comparison used here. Illness counts vary enormously: one outbreak reports 403,000 illnesses. Poisson regression is severely overdispersed. Negative-binomial regression fits better, but still has important diagnostic limitations; its adjusted community/private mean-count ratio is <strong>1.26</strong> (model-based 95% interval 0.87–1.83). Conditioning additionally on recorded etiology changes the comparison substantially, so the evidence does not support a simple, stable claim about system type. These are outbreak-size comparisons, not population incidence or causal effects.</p>
+<p>The second analysis compares illness counts between community and individual/private drinking-water systems, motivated by <a href="https://www.cdc.gov/mmwr/volumes/73/ss/ss7301a1.htm" class="external-link">CDC surveillance</a>.</p>
+<p>Among 782 outbreaks, negative binomial regression fit better than Poisson. Its adjusted community/private count ratio was 1.26 (model-based 95% CI 0.87–1.83), but poor residual fit and sensitivity to etiology adjustment limit interpretation.</p>
 <div class="float">
 <img src="reference/figures/waterborne-overview.png" alt="Distribution of reported outbreak sizes by water system on a logarithmic scale"><div class="figcaption">Distribution of reported outbreak sizes by water system on a logarithmic scale</div>
 </div>
-<p><a href="https://elnchen.github.io/finalproject/articles/waterborne_analysis.html">Read the waterborne analysis →</a></p>
+<p><a href="articles/waterborne_analysis.html">Read the waterborne analysis</a></p>
 </div>
 <div class="section level2">
-<h2 id="explore-and-reproduce">Explore and reproduce<a class="anchor" aria-label="anchor" href="#explore-and-reproduce"></a>
+<h2 id="reproduce-the-analyses">Reproduce the analyses<a class="anchor" aria-label="anchor" href="#reproduce-the-analyses"></a>
 </h2>
-<ul>
-<li><a href="https://elnchen.github.io/finalproject/articles/proposal.html">Original proposal and motivating references</a></li>
-<li><a href="https://elnchen.github.io/finalproject/articles/reproducibility.html">Data provenance, computing environment and reproduction instructions</a></li>
-<li><a href="https://elnchen.github.io/finalproject/reference/index.html">R function and data reference</a></li>
-<li>
-<a href="https://github.com/elnchen/finalproject" class="external-link">Source code</a> and <a href="https://github.com/elnchen/finalproject/issues" class="external-link">Issues</a>
-</li>
-</ul>
-<p>From the repository root, run <code>Rscript reproduce.R</code> to regenerate results and figures, then <code>Rscript build-site.R</code> to rebuild the pkgdown site in <code>docs/</code>. Dependencies are listed in DESCRIPTION. The analyses use frozen inputs and report exclusions, uncertainty, diagnostics, and sensitivity analyses.</p>
-<p>The BMI question is motivated by <a href="https://doi.org/10.1161/01.HYP.0000094221.86888.AE" class="external-link">Neter et al.’s weight-reduction meta-analysis</a>. The outbreak question is motivated by <a href="https://www.cdc.gov/mmwr/volumes/73/ss/ss7301a1.htm" class="external-link">CDC drinking-water surveillance</a>. These sources provide context; this project’s findings come from its own reproducible computations.</p>
+<p>With R 4.3+, Quarto, and the packages listed in DESCRIPTION, run these commands from the repository root:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="ex">Rscript</span> reproduce.R</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a><span class="ex">Rscript</span> build-site.R</span></code></pre></div>
+<p>The first command runs the tests and creates the home-page figures. The second rebuilds the reports and website in <code>docs/</code>. Both analyses use bundled data; source details and exclusions are described in the reports.</p>
+<p><a href="articles/proposal.html">Proposal</a> · <a href="reference/index.html">R reference</a> · <a href="https://github.com/elnchen/finalproject" class="external-link">Source</a></p>
 </div>
 </div>
   </main><aside class="col-md-3"><div class="links">

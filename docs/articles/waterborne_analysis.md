@@ -2,66 +2,50 @@
 
 ## Abstract
 
-**Question:** Among reported drinking water outbreaks, how does illness
-count vary between community and individual/private water systems, and
-how do Poisson and negative binomial working models compare?
-**Methods:** The CDC snapshot contained 66,713 reports across
-transmission modes. Restricting to unambiguous drinking water exposure,
-the two specified system categories, and known U.S. state regions
-yielded 782 outbreaks from 1971–2023. Models adjusted for geographic
-region and calendar period. **Results:** Poisson Pearson dispersion was
-31,146.2, versus 13.0 for negative binomial regression. Negative
-binomial AIC was 7,693.3, versus 3,296,758.2 for Poisson. The negative
-binomial community-versus-individual/private coefficient ratio was 1.26
-(model-based 95% CI 0.87–1.83). Removing the largest outbreak gave 1.34;
-adding recorded etiology gave 7.30. **Conclusion:** Negative binomial
-regression substantially improved fit over Poisson but retained poor
-residual fit. The system contrast depended strongly on model
-specification; these working-model results do not establish a population
-illness risk or a causal effect.
+This analysis compares illness counts in reported drinking water
+outbreaks involving community and individual/private systems. It
+includes 782 outbreaks from 1971–2023, adjusting for region and period.
+
+Negative binomial regression fit better than Poisson regression: AIC was
+7,693.3 versus 3,296,758.2. Its community/private coefficient ratio was
+1.26 (95% CI 0.87–1.83).
+
+Residual dispersion remained high, and adding etiology changed the ratio
+to 7.30. These results describe reported outbreak sizes; they do not
+estimate population illness risk or a causal effect.
 
 ## Question and data provenance
 
-The proposal specifies one observation per outbreak, water system type
-as the exposure, and reported illnesses as a count outcome. It selects
-region and calendar period for adjustment and etiology for a secondary
-analysis. The comparison concerns **sizes of detected, investigated,
-reported outbreaks**. There is no count of exposed people, customers
-served, water systems at risk, or unreported outbreaks, so there is no
-incidence denominator or population risk comparison.
+The question is whether reported outbreak size differs by water system
+type. Each observation is one outbreak, the exposure is system type, and
+the outcome is the number of illnesses. Region and period are adjustment
+variables.
 
-The unchanged `data/waterborne.rda` file comes from the course template.
-Its data documentation identifies the CDC endpoint
-`https://data.cdc.gov/api/v3/views/5xkq-dg7x/query.json`. The file’s
-original download date is not recorded; analysis uses this bundled
-snapshot rather than a fresh download. CDC provides public NORS data,
-with reports reviewed by CDC and voluntarily submitted by health
-departments ([Centers for Disease Control and Prevention,
-n.d.-b](#ref-cdc-nors-data)). The [reproduction
-article](https://elnchen.github.io/finalproject/articles/reproducibility.md)
-records the input checksum and software environment.
+The unchanged `data/waterborne.rda` comes from the course template. Its
+documentation lists
+`https://data.cdc.gov/api/v3/views/5xkq-dg7x/query.json` as the source.
+The original download date is unknown; no fresh data were downloaded.
 
-CDC defines a waterborne outbreak as at least two similar illnesses
-sharing a water exposure. Community systems serve year-round residents;
-individual/private systems are small systems with fewer connections or
-persons served. Historical waterborne surveillance began in 1971;
-web-based NORS started in 2009 ([Kunz et al. 2024](#ref-kunz2024)). The
-system label alone does not locate contamination: for example, drinking
-water can supply a building whose internal plumbing is implicated
-([Centers for Disease Control and Prevention,
+NORS reports are voluntarily submitted by health departments and
+reviewed by CDC ([Centers for Disease Control and Prevention,
+n.d.-b](#ref-cdc-nors-data)). An outbreak involves at least two similar
+illnesses sharing a water exposure ([Kunz et al. 2024](#ref-kunz2024)).
+
+Community systems serve year-round residents; individual/private systems
+serve fewer people. The system label does not identify where
+contamination occurred: building plumbing may be involved ([Kunz et al.
+2024](#ref-kunz2024); [Centers for Disease Control and Prevention,
 n.d.-a](#ref-cdc-beam-faq)).
 
 ## Data preparation and exclusions
 
 [`clean_waterborne()`](https://elnchen.github.io/finalproject/reference/clean_waterborne.md)
-converts the ragged list to a rectangular data frame, keeping absent
-fields missing. Counts and dates are parsed explicitly; negative,
-noninteger and nonnumeric illness entries are flagged as invalid rather
-than converted to zero. A valid year and month produce a `Date` on day 1
-of that month **only as a month-level coordinate**; the actual onset day
-is unavailable. Missing months remain missing and are not required for
-the year/period models. This snapshot has no incomplete month
-coordinates among the candidate two-system drinking water reports.
+converts the list to a data frame, preserving missing fields. Negative,
+noninteger and nonnumeric illness counts are flagged as invalid.
+
+Dates use day 1 as a month-level coordinate, since onset day is
+unavailable. Missing months remain missing and are not needed for the
+models; all candidate reports have a valid year and month.
 
 Code
 
@@ -80,28 +64,25 @@ table_out(cohort$flow, digits = 0)
 | Valid year since 1971                   |      782 |                 0 |
 | Observed positive integer illness count |      782 |                 0 |
 
-Sequential exclusions: each row applies to the records retained in the
-previous row.
+Sequential exclusions from the bundled snapshot.
 
-The file name is broader than the proposed analysis: most records are
-foodborne, person-to-person, or other transmission modes. `primary_mode`
-must equal `Water`, and `water_exposure` must equal `Drinking water`.
-Mixed exposures are excluded, including
-`Drinking water;Other/Environmental water`. The two water types must
-match `Community` or `Individual/Private` exactly. Reports with multiple
-systems, recreational venues, bottled water, other public systems,
-unknown systems, or absent system type do not enter this contrast. The
-464 excluded drinking-water system records include one absent label and
-several multivalued labels; none are arbitrarily assigned to a target
-system.
+Most of the 66,713 records concern other transmission modes. Inclusion
+requires exact labels: `Water`, `Drinking water`, and either `Community`
+or `Individual/Private`.
 
-The ten geographic exclusions are nine Puerto Rico reports and one
-Virgin Islands report. Region is mapped from
-[`datasets::state.region`](https://rdrr.io/r/datasets/state.html); its
-historical `North Central` label is renamed `Midwest`. District of
-Columbia is mapped to South if present. No state is assigned by
-proximity or guesswork. The remaining models have identical complete
-observations for system, illness count, year and region.
+Mixed exposures are excluded. The 464 drinking-water records outside the
+two target systems include other systems, unknown or multiple labels,
+and one absent label.
+
+Ten reports lack a state region: nine from Puerto Rico and one from the
+Virgin Islands. Regions use
+[`datasets::state.region`](https://rdrr.io/r/datasets/state.html), with
+`North Central` renamed `Midwest`; District of Columbia maps to South if
+present.
+
+Retained reports have positive integer counts and complete system, year
+and region. Unknown etiologies remain a separate category in the
+secondary model.
 
 Code
 
@@ -118,19 +99,13 @@ table_out(cohort$candidate_missingness, digits = 0)
 | etiology         |                126 |
 | month coordinate |                  0 |
 
-Missingness/invalidity among the 792 reports with a single target
-system, before geographic exclusion. Unknown recorded etiologies are
-included in the etiology row. These columns are descriptive, not
-additional sequential exclusions.
+Missing or invalid fields among 792 target-system reports, before
+geographic exclusion. Etiology includes Unknown; counts may overlap.
 
-Calendar period uses 1971–1989, 1990–2008, and 2009 onwards (through
-2023 in this snapshot). The 2009 boundary reflects the
-reporting-platform change; dividing the earlier era avoids imposing one
-constant pre-NORS level over nearly four decades. These broad categories
-stabilize an exposure with few private-system reports per year. The 1990
-boundary is a pragmatic modeling choice, not a documented surveillance
-intervention. Broad periods cannot remove all temporal differences or
-reporting changes.
+The models use 1971–1989, 1990–2008, and 2009–2023. NORS began in 2009
+([Kunz et al. 2024](#ref-kunz2024)). The 1990 split is a modeling choice
+to divide the earlier era, not a surveillance change. Broad periods
+accommodate sparse private-system reports.
 
 ## Descriptive findings
 
@@ -151,15 +126,11 @@ table_out(description)
 | Individual/Private |       112 |      2260 |  20.18 |    5.5 | 12.25 |     693 |
 | Community          |       670 |    508304 | 758.66 |    7.0 | 37.50 |  403000 |
 
-Reported outbreak sizes by water system. Counts refer only to eligible
-reports.
+Illness counts among eligible outbreaks, by system.
 
-There are 670 community reports and 112 individual/private reports. The
-mean is much larger than the median, particularly in community systems.
-The 403,000-illness Wisconsin outbreak in 1993 alone accounts for 78.9%
-of illnesses in the analysis sample. This recorded count is retained in
-the primary analysis and examined in sensitivity analysis; it is not
-silently treated as a data-entry error.
+Means exceed medians, especially in community systems. The 1993
+Wisconsin outbreak, with 403,000 illnesses, accounts for 78.9% of the
+sample’s illnesses. It remains in the primary analysis.
 
 Code
 
@@ -187,9 +158,8 @@ legend("topleft", c("Individual/private", "Community", "NORS begins"),
 
 ![](waterborne_analysis_files/figure-html/size-and-time-1.png)
 
-Left: outbreak sizes on a logarithmic scale; each box summarizes
-observed reports. Right: numbers of eligible reports by year, which
-reflect surveillance and reporting as well as outbreaks.
+Outbreak sizes (left, log scale) and eligible reports by year (right).
+Annual counts reflect reporting as well as outbreaks.
 
 Code
 
@@ -234,15 +204,11 @@ table_out(cell_counts, digits = 0)
 | South     | 2009 onwards | Community          |                142 |
 | West      | 2009 onwards | Community          |                 31 |
 
-Counts in each system × region × period cell, showing the overlap
-available for adjustment.
+Reported outbreaks by system, region and period.
 
-All 24 cells contain at least one report, but only one
-individual/private outbreak is in the West after 2008.
-Individual/private reports are sparse relative to community reports,
-which limits precision and makes flexible interactions difficult to
-support. A count of reports in a state or year is not the number of all
-outbreaks that actually occurred.
+All 24 cells contain reports, but the West has only one
+individual/private report after 2008. Sparse private-system cells limit
+precision and support for interactions.
 
 ## Models and comparison
 
@@ -255,12 +221,12 @@ The primary working models use
 ```
 
 Poisson regression assumes $`\operatorname{Var}(Y_i)=\mu_i`$. Negative
-binomial regression instead uses
-$`\operatorname{Var}(Y_i)=\mu_i+\mu_i^2/\theta`$. There is no offset
-because the outcome is the size of one reported outbreak, not events per
-person-time. Individual/private is the reference system; Northeast and
-1971–1989 are the reference region and period. Both models use exactly
-the same 782 rows.
+binomial regression allows extra variation:
+$`\operatorname{Var}(Y_i)=\mu_i+\mu_i^2/\theta`$.
+
+Both models use the same 782 outbreaks, with individual/private,
+Northeast and 1971–1989 as references. There is no offset: the outcome
+is illnesses per outbreak, with no exposed-population denominator.
 
 Code
 
@@ -274,28 +240,19 @@ table_out(fits$comparison)
 | Poisson | 782 | 3296758.19 | 31146.16 | 59.87 | 57.44 | 62.39 |
 | Negative binomial | 782 | 7693.34 | 12.96 | 1.26 | 0.87 | 1.83 |
 
-Adjusted working-model comparison. The coefficient ratio is exp(beta),
-community versus individual/private. Intervals are conventional
-model-based Wald intervals and require the fitted likelihood to be
-adequate.
+Adjusted models. exp(beta) compares community with individual/private
+systems. Wald intervals assume adequate model fit.
 
-The huge Poisson dispersion (31,146.2) contradicts its conditional
-equal-mean-and-variance assumption. Its coefficient ratio, 59.87, and
-very narrow interval should not be used as reliable evidence of an
-association. Negative binomial regression has much lower AIC on the
-identical sample and allows substantial heterogeneity ($`\hat\theta=`$
-0.313). Its community coefficient ratio is 1.26 (95% CI 0.87–1.83),
-which includes 1 under the model. Nevertheless, Pearson dispersion
-remains 12.96: improved relative fit is not adequate absolute fit.
+Poisson dispersion is 31,146.2, far above 1. Its variance assumption is
+untenable, so the ratio of 59.87 and its narrow interval are unreliable.
 
-Default negative binomial IRLS initialization diverged with the
-exceptionally large counts. The reusable function first maximizes the
-same negative binomial likelihood with BFGS, then supplies those
-coefficients and dispersion to
-[`MASS::glm.nb()`](https://rdrr.io/pkg/MASS/man/glm.nb.html). The latter
-converges cleanly; the two log-likelihoods agree to 1.7e-10. This is an
-initialization safeguard, not a different model or a reason to remove
-the largest report.
+Negative binomial regression has lower AIC and $`\hat\theta=`$ 0.313.
+Its ratio is 1.26 (95% CI 0.87–1.83), but dispersion remains 12.96.
+
+Large counts caused the default negative binomial fit to diverge. Direct
+likelihood optimization supplies starting values to
+[`MASS::glm.nb()`](https://rdrr.io/pkg/MASS/man/glm.nb.html), which then
+converges to the same likelihood.
 
 Code
 
@@ -317,9 +274,8 @@ text(mu[which.max(influence)], max(influence), "1993 Wisconsin", pos = 2, cex = 
 
 ![](waterborne_analysis_files/figure-html/diagnostics-1.png)
 
-Negative binomial diagnostics: residual heterogeneity and a large
-influential report remain. Logarithmic x-axes keep smaller fitted values
-visible.
+Negative binomial residuals and Cook’s distances. The Wisconsin outbreak
+remains influential.
 
 Code
 
@@ -328,16 +284,13 @@ Code
 par(oldpar)
 ```
 
-Neither ordinary distribution enforces the observed outbreak definition:
-both permit zero or one illness, while eligible reports all have at
-least two. The fitted negative binomial assigns on average 25.2%
-probability to counts below two. Thus $`\exp(\beta)`$ is a **coefficient
-ratio from an untruncated working model**, not an exact ratio of
-expectations conditional on $`Y\ge2`$. A truncated count likelihood,
-more detailed temporal/etiologic structure, and inference robust to
-remaining heterogeneity would be useful extensions before treating its
-intervals as definitive. The current proposal’s model comparison exposes
-this limitation rather than resolving it.
+Both distributions allow counts below two, although all included
+outbreaks have at least two illnesses. The negative binomial fit assigns
+an average 25.2% probability below two.
+
+Thus $`\exp(\beta)`$ is a coefficient ratio from an untruncated working
+model, not an exact ratio of means conditional on $`Y\ge2`$. This
+mismatch and the residual variation limit confidence in its intervals.
 
 ## Sensitivity analyses
 
@@ -354,25 +307,23 @@ table_out(sensitivity)
 | Remove all maximum-size outbreaks | 1 | 403000 | Negative binomial | 781 | 7309.47 | 5.43 | 1.34 | 0.98 | 1.85 |
 | Remove above 99th percentile | 8 | 3419 | Negative binomial | 774 | 7045.60 | 5.44 | 1.24 | 0.91 | 1.68 |
 
-Adjusted negative binomial fits after removing extreme sizes. All ties
-at the maximum are removed together; only values strictly above the
-type-7 empirical 99th percentile are removed in the last row. AIC values
-across different samples should not be compared.
+Negative binomial sensitivity to extreme sizes. Maximum ties are removed
+together; the last row removes values above the type-7 99th percentile.
+Do not compare AIC across samples.
 
-Removing the single 403,000 report changes the coefficient ratio from
-1.26 to 1.34 (95% CI 0.98–1.85). The 99th percentile is 3,419 illnesses;
-this restriction removes 8 reports and gives 1.24 (0.91–1.68). Repeated
-outbreak sizes are handled together by the threshold, rather than
-selecting the first row of a tied size. Remaining dispersion exceeds
-five in both restricted samples, so extreme reports explain only part of
-the model’s lack of fit.
+Removing the 403,000-illness outbreak gives a ratio of 1.34 (95% CI
+0.98–1.85).
 
-Recorded etiology is grouped into any `Legionella` mentioned, other
-reported etiologies, and unknown/not reported. Mixed-etiology reports
-remain one outbreak. This coarse grouping keeps small organism
-categories from producing many sparse model cells; it is an analyst
-classification, not a claim that all organisms in a group share a
-mechanism.
+Removing 8 reports above 3,419 illnesses gives 1.24 (0.91–1.68).
+Dispersion remains above five in both subsets.
+
+The secondary analysis groups recorded etiology as any `Legionella`
+mentioned, other reported causes, or unknown/not reported. Mixed causes
+remain one outbreak. Broad groups avoid many sparse organism categories.
+
+CDC distinguishes biofilm-related and enteric outbreak patterns ([Kunz
+et al. 2024](#ref-kunz2024)), supporting a separate look at etiologic
+composition.
 
 Code
 
@@ -404,63 +355,42 @@ table_out(secondary$comparison)
 | Poisson | 782 | 3084593.30 | 18123.50 | 73.04 | 70.08 | 76.12 |
 | Negative binomial | 782 | 7409.46 | 9.93 | 7.30 | 5.14 | 10.36 |
 
-Recorded etiology composition and the secondary model. The secondary fit
-uses the same outbreaks as the primary fit.
+Recorded etiologies and models adding etiology, using the same
+outbreaks.
 
-`Legionella` is mentioned in 317 community reports and 15
-individual/private reports. Adding the three-level etiology group
-changes the negative binomial system coefficient ratio to 7.30 (95% CI
-5.14–10.36) and AIC to 7,409.5. That substantial movement shows that a
-single system contrast cannot summarize the data independently of
-etiologic composition. Etiology may reflect system-specific mechanisms
-as well as confounding and investigation practices; this adjustment
-therefore changes the question and is not automatically a better causal
-model. The residual dispersion of 9.9 still indicates important
-unexplained heterogeneity.
+Adding etiology changes the ratio to 7.30 (95% CI 5.14–10.36), with
+dispersion 9.9. The system comparison depends strongly on etiologic
+composition.
+
+Etiology may reflect system-specific mechanisms, confounding or
+investigation practices. Adjusting for it changes the comparison and
+does not necessarily produce a better causal estimate.
 
 ## Interpretation and limitations
 
-Negative binomial regression fits these highly variable reported sizes
-better than Poisson regression, but both are imperfect descriptions. The
-primary negative binomial contrast includes the null under conventional
-assumptions; it should not be interpreted as equivalence. Extreme-size
-restrictions modestly shift the contrast, while etiology adjustment
-shifts it substantially. The data support a conclusion about the limits
-of a simple count model more strongly than a single robust claim about
-water systems.
+Negative binomial regression improves on Poisson regression but still
+fits poorly. Its primary interval includes 1; this does not establish
+equivalence.
 
-Voluntary reporting, variable investigation capacity, unrecognized
-outbreaks and changing surveillance affect which reports are observed;
-CDC cautions against using NORS to estimate the actual occurrence of all
-outbreaks ([Centers for Disease Control and Prevention,
-n.d.-b](#ref-cdc-nors-data)). The downloaded fields are only a subset of
-investigation information, and historical reports can be revised
-([Centers for Disease Control and Prevention,
-n.d.-a](#ref-cdc-beam-faq)). CDC also distinguishes biofilm-related and
-enteric outbreak patterns, consistent with the heterogeneity seen here
-([Kunz et al. 2024](#ref-kunz2024)). Selection into reporting, residual
-temporal/geographic confounding, sparse private-system cells,
-missing/unknown etiologies, different populations served, within-state
-dependence and the untruncated likelihood all limit inference. There is
-no evidence here that changing a water system would change an
-individual’s illness risk.
+Extreme-size exclusions change the estimate modestly, while etiology
+adjustment changes it substantially.
 
-## Reproducibility and authorship
+Voluntary reporting and differences in investigation capacity affect
+which outbreaks are observed. NORS cannot estimate the actual occurrence
+of all outbreaks ([Centers for Disease Control and Prevention,
+n.d.-b](#ref-cdc-nors-data)).
 
-All tables, figures and inline numerical findings above are generated
-from the bundled data by the displayed R code. The four exported helper
-functions are documented and tested for ragged records, missing fields,
-invalid counts, exact cohort restrictions, dates, period boundaries and
-converged model fitting. [Reproduction
-instructions](https://elnchen.github.io/finalproject/articles/reproducibility.md)
-describe package installation and site generation.
+Downloaded fields are incomplete, and reports can be revised ([Centers
+for Disease Control and Prevention, n.d.-a](#ref-cdc-beam-faq)).
 
-This article and its code received substantial AI assistance. See the
-[complete AI disclosure and review
-status](https://elnchen.github.io/finalproject/articles/ai-disclosure.md).
-Student verification, interpretation and any required teaching-team
-clarification remain outstanding; this article does not claim that
-review has occurred.
+Broad periods and regions leave residual confounding; reports within
+states may also be correlated. Sparse private-system cells, unknown
+etiologies and different populations served further limit the
+comparison.
+
+Without counts of exposed people or systems at risk, these data cannot
+establish incidence, individual illness risk, or the effect of changing
+a water system.
 
 ## References
 
