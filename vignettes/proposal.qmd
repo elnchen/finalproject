@@ -74,7 +74,8 @@ The completed project will be published through the `finalproject` pkgdown websi
 
 ## AI disclosure
 Model: ChatGPT
-Prompt: Provide some examples of reference ideas; Are those ideas plausible; check grammar of my proposal and refine my language
+proposal Prompt: Provide some examples of reference ideas; Are those ideas plausible; check grammar of my proposal and refine my language
+project: for function usage, sturcture skeleton, debugging and paragraph language refine.
 
 ## Motivating references
 
