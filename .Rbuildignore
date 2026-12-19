@@ -1,14 +1,10 @@
-^.*\.Rproj$
-^\.Rproj\.user$
 ^docs$
 ^_pkgdown\.yml$
-^\.github$
 ^\.local-library$
 ^\.check$
 ^.*\.Rcheck$
 ^.*\.tar\.gz$
 ^build-site\.R$
-^reproduce\.R$
 ^\.quarto$
 ^vignettes/\.quarto$
 ^vignettes/.*_files$

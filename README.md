@@ -28,13 +28,12 @@ Among 782 outbreaks, negative binomial regression fit better than Poisson. Its a
 
 ## Reproduce the analyses
 
-With R 4.3+, Quarto, and the packages listed in DESCRIPTION, run these commands from the repository root:
+With R 4.3+, Quarto, and the packages listed in DESCRIPTION, run this command from the repository root:
 
 ```sh
-Rscript reproduce.R
 Rscript build-site.R
 ```
 
-The first command runs the tests and creates the home-page figures. The second rebuilds the reports and website in `docs/`. Both analyses use bundled data; source details and exclusions are described in the reports.
+This installs the package locally and rebuilds the figures, reports, and website in `docs/`. Both analyses use bundled data; source details and exclusions are described in the reports.
 
 [Proposal](https://elnchen.github.io/finalproject/articles/proposal.html) · [R reference](https://elnchen.github.io/finalproject/reference/index.html) · [Source](https://github.com/elnchen/finalproject)
