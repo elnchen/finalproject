@@ -12,15 +12,10 @@ Description: Analyses of BMI and systolic blood pressure in the NHANES
     Quarto reports.
 Depends: R (>= 4.3.0)
 Imports: MASS, datasets, splines, stats
-Suggests: ggplot2, knitr, testthat (>= 3.0.0), rmarkdown, pkgdown, quarto,
-    roxygen2, pkgload, NHANES
+Suggests: ggplot2, knitr, rmarkdown, pkgdown, quarto
 License: GPL (>= 2)
 VignetteBuilder: quarto
 Encoding: UTF-8
 URL: https://elnchen.github.io/finalproject/,
     https://github.com/elnchen/finalproject
 BugReports: https://github.com/elnchen/finalproject/issues
-Config/testthat/edition: 3
-Config/roxygen2/version: 7.3.2
-Roxygen: list(markdown=TRUE)
-RoxygenNote: 7.3.2

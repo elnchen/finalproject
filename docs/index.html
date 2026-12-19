@@ -83,10 +83,9 @@
 <div class="section level2">
 <h2 id="reproduce-the-analyses">Reproduce the analyses<a class="anchor" aria-label="anchor" href="#reproduce-the-analyses"></a>
 </h2>
-<p>With R 4.3+, Quarto, and the packages listed in DESCRIPTION, run these commands from the repository root:</p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="ex">Rscript</span> reproduce.R</span>
-<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a><span class="ex">Rscript</span> build-site.R</span></code></pre></div>
-<p>The first command runs the tests and creates the home-page figures. The second rebuilds the reports and website in <code>docs/</code>. Both analyses use bundled data; source details and exclusions are described in the reports.</p>
+<p>With R 4.3+, Quarto, and the packages listed in DESCRIPTION, run this command from the repository root:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="ex">Rscript</span> build-site.R</span></code></pre></div>
+<p>This installs the package locally and rebuilds the figures, reports, and website in <code>docs/</code>. Both analyses use bundled data; source details and exclusions are described in the reports.</p>
 <p><a href="articles/proposal.html">Proposal</a> · <a href="reference/index.html">R reference</a> · <a href="https://github.com/elnchen/finalproject" class="external-link">Source</a></p>
 </div>
 </div>

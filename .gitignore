@@ -7,6 +7,7 @@
 *.Rcheck/
 *.tar.gz
 .quarto/
+*.quarto_ipynb
 .DS_Store
 vignettes/*_files/
 vignettes/*.html

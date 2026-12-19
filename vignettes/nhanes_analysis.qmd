@@ -327,7 +327,7 @@ Deduplication and unavailable survey-design information restrict interpretation 
 
 ## Reproduce
 
-Run `Rscript reproduce.R` from the repository root. Expand the code panels for table and figure calculations.
+Run `Rscript build-site.R` from the repository root to rebuild the reports and website. Expand the code panels for table and figure calculations.
 
 ## References
 
