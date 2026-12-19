@@ -17,3 +17,8 @@ Sys.setenv(R_LIBS = paste(.libPaths(), collapse = .Platform$path.sep),
 utils::install.packages(".", repos = NULL, type = "source", lib = project_library)
 pkgdown::clean_site(force = TRUE)
 pkgdown::build_site(new_process = FALSE, install = FALSE, preview = FALSE, quiet = FALSE)
+# Keep the README's public links useful in a local preview as well.
+homepage <- readLines("docs/index.html", warn = FALSE)
+homepage <- gsub('<a href="https://elnchen.github.io/finalproject/', '<a href="',
+                 homepage, fixed = TRUE)
+writeLines(homepage, "docs/index.html", useBytes = TRUE)

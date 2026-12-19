@@ -6,13 +6,10 @@ Authors@R:
            family = "Chen",
            role = c("aut", "cre"),
            email = "yufeichen@hsph.harvard.edu")
-Description: This package investigates public health outcomes using NHANES
-    and CDC waterborne disease outbreak data. It examines the association
-    between BMI and systolic blood pressure among adults aged 40 and older
-    using linear and spline regression. It also investigates the relationship
-    between water system type and outbreak size using Poisson and negative
-    binomial regression. The project emphasizes data visualization,
-    statistical modeling, and reproducible analysis.
+Description: Analyses of BMI and systolic blood pressure in the NHANES
+    teaching data and illness counts in CDC drinking-water outbreak reports.
+    Includes data preparation, regression models, diagnostic plots, and
+    Quarto reports.
 Depends: R (>= 4.3.0)
 Imports: MASS, datasets, splines, stats
 Suggests: ggplot2, knitr, testthat (>= 3.0.0), rmarkdown, pkgdown, quarto,

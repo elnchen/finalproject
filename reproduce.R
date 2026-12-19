@@ -5,30 +5,14 @@ pkgload::load_all(".", quiet = TRUE)
 if (!"--skip-tests" %in% commandArgs(trailingOnly = TRUE)) {
   testthat::test_local(".", reporter = "summary", stop_on_failure = TRUE)
 }
-dir.create("inst/results", recursive = TRUE, showWarnings = FALSE)
 dir.create("man/figures", recursive = TRUE, showWarnings = FALSE)
-write_table <- function(x, name) {
-  utils::write.csv(x, file.path("inst/results", paste0(name, ".csv")), row.names = FALSE)
-}
 
 nhanes <- prepare_nhanes()
 nhanes_fit <- fit_nhanes_models(nhanes)
-write_table(nhanes$flow, "nhanes-flow")
-write_table(nhanes$missingness, "nhanes-missingness")
-write_table(nhanes_fit$comparison, "nhanes-model-comparison")
-write_table(nhanes_fit$linear_bmi, "nhanes-linear-bmi")
-write_table(nhanes_fit$robust_tests, "nhanes-robust-tests")
-write_table(nhanes_fit$diagnostics, "nhanes-diagnostics")
 
 data("waterborne", package = "finalproject")
 water <- waterborne_cohort(clean_waterborne(waterborne))
 water_fit <- fit_waterborne_models(water$data)
-write_table(water$flow, "waterborne-flow")
-write_table(water$candidate_missingness, "waterborne-missingness")
-write_table(water_fit$comparison, "waterborne-model-comparison")
-write_table(waterborne_sensitivity(water$data), "waterborne-sensitivity")
-water_etiology <- fit_waterborne_models(water$data, include_etiology = TRUE)
-write_table(water_etiology$comparison, "waterborne-etiology-model-comparison")
 
 curves <- rbind(predict_nhanes(nhanes_fit, model = "linear"),
                 predict_nhanes(nhanes_fit, model = "spline"))
@@ -61,10 +45,6 @@ p2 <- ggplot2::ggplot(water$data, ggplot2::aes(water_type, illnesses, fill = wat
                  plot.title = ggplot2::element_text(face = "bold"))
 ggplot2::ggsave("man/figures/waterborne-overview.png", p2, width = 8, height = 4.8, dpi = 180, bg = "white")
 
-inputs <- c("data/waterborne.rda", "inst/extdata/nhanes-2.1.0.rds")
-inputs <- inputs[file.exists(inputs)]
-write_table(data.frame(path = inputs, md5 = unname(tools::md5sum(inputs))), "input-checksums")
-capture.output(sessionInfo(), file = "inst/results/session-info.txt")
-cat("\nReproduced both analyses. Tables: inst/results/; figures: man/figures/.\n")
+cat("\nFigures saved in man/figures/. The reports generate all tables and diagnostics.\n")
 print(nhanes_fit$comparison)
 print(water_fit$comparison)

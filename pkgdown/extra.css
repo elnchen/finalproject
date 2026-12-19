@@ -1,7 +1,0 @@
-/* Keep the scientific narrative readable on wide and narrow screens. */
-.page-header h1 { letter-spacing: -0.025em; }
-main p, main li { line-height: 1.7; }
-main img { border-radius: 0.4rem; }
-.navbar { border-bottom: 1px solid #dce9e4; }
-.table { font-variant-numeric: tabular-nums; }
-details > summary { cursor: pointer; }

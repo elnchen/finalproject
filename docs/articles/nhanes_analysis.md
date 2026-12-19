@@ -2,58 +2,49 @@
 
 ## Abstract
 
-This study asks whether BMI has a nonlinear association with systolic
-blood pressure among adults aged 40 or older in the NHANES educational
-dataset. After removing resampled copies of participant IDs, 2879
-participants met the age restriction and 2742 had complete model data.
-Adjusted linear regression estimated 0.138 mmHg higher systolic blood
-pressure per 1 kg/m² higher BMI (HC3 95% confidence interval 0.020 to
-0.255). A prespecified natural cubic spline with three degrees of
-freedom improved AIC by only 0.24 relative to linear BMI; the HC3 test
-of nonlinearity had p=0.508. Thus, these data provide limited support
-for a common nonlinear BMI curve. An exploratory sex interaction and an
-influential extreme BMI observation show that the shape is sensitive to
-modeling choices. This unweighted analysis describes a deduplicated
-teaching sample and does not estimate a national population association
-or a causal effect.
+Among adults aged 40 or older in the NHANES teaching data, this analysis
+compares linear and spline associations between BMI and systolic blood
+pressure. Deduplication leaves 2879 eligible participants and 2742
+complete cases.
 
-## Why study this association?
+The adjusted linear association is 0.138 mmHg per BMI unit (HC3 95% CI
+0.020 to 0.255). The spline improves AIC by 0.24; its HC3 nonlinearity
+test has p=0.508.
 
-Higher body weight is associated with higher risk of high blood
-pressure; BMI is a height-and-weight screening measure rather than a
-complete measure of body composition ([National Heart, Lung, and Blood
-Institute, n.d.](#ref-nhlbi-bmi)). A meta-analysis of 25 randomized
-trials found lower blood pressure after weight reduction, motivating
-interest in body size and blood pressure ([Neter et al.
-2003](#ref-neter2003)). The present cross-sectional analysis addresses a
-different question: associations between people at one examination,
-rather than the effect of changing a person’s weight. A straight line
-assumes that an increase from BMI 20 to 25 has the same average
-blood-pressure association as an increase from 35 to 40. A spline
-relaxes that assumption. The question here is whether the added
-flexibility improves the description of these data after adjusting for
-age, recorded sex, race/ethnicity, smoking, and survey cycle.
+Evidence for a common nonlinear curve is limited. Sex interaction and
+influence checks suggest the shape is sensitive to model choices. These
+results describe the retained teaching sample, without national or
+causal interpretation.
 
-The outcome is continuous systolic blood pressure in mmHg (`BPSysAve`),
-which summarizes available examination readings according to the package
-documentation. This analysis does not classify hypertension or treatment
-status, and it does not recommend an individual target BMI or blood
-pressure.
+## Objective
 
-## Data provenance and participant accounting
+Higher body weight is associated with higher blood-pressure risk,
+although BMI measures body size imperfectly ([National Heart, Lung, and
+Blood Institute, n.d.](#ref-nhlbi-bmi)). A meta-analysis of 25
+randomized trials found lower blood pressure after weight reduction
+([Neter et al. 2003](#ref-neter2003)).
 
-The `NHANES` R package provides the 2009–2010 and 2011–2012 cycles as an
-adapted educational dataset ([Pruim 2015](#ref-nhanes-package)). This
-run uses a bundled analysis-variable extract of package version 2.1.0,
-frozen in `inst/extdata/nhanes-2.1.0.rds` with source and checksum
-recorded in `inst/extdata/nhanes-provenance.txt`. Its `NHANES` object is
-a 10,000-row resample and contains repeated participant IDs. To honor
-the proposal’s one-person-one-observation unit,
-[`prepare_nhanes()`](https://elnchen.github.io/finalproject/reference/prepare_nhanes.md)
-retains one copy of each ID after checking that repeated IDs agree on
-analysis variables. That removes resampling multiplicities, so the
-package’s approximation to a population sample no longer applies. The
-target of the present description is the retained teaching participants.
+Here the question is whether a spline describes the cross-sectional
+BMI–blood pressure association better than a straight line after
+adjustment for age, recorded sex, race/ethnicity, smoking, and survey
+cycle.
+
+A straight line assumes the same association for BMI differences of
+20–25 and 35–40. A spline relaxes this assumption.
+
+## Data
+
+The package’s educational data cover 2009–2010 and 2011–2012 ([Pruim
+2015](#ref-nhanes-package)). The bundled version 2.1.0 extract is stored
+in `inst/extdata/nhanes-2.1.0.rds`; its provenance file records the
+source and checksum.
+
+The 10,000-row resample repeats participant IDs. Each ID is retained
+once after checking agreement on analysis variables.
+
+Removing these repetitions changes the resample’s population
+approximation; the analysis therefore describes the retained
+participants.
 
 Show reproducible R code
 
@@ -73,35 +64,27 @@ knitr::kable(cohort$flow, col.names = c("Stage", "Number"))
 | Incomplete model records removed |    137 |
 | Primary complete cases           |   2742 |
 
-Participant accounting. Removal counts and remaining sample sizes are
-labeled separately.
+Participant counts and exclusions.
 
-The educational `NHANES` object omits the weights, strata, and cluster
-identifiers needed for design-based analysis. CDC explains why weights
-and survey design matter for population estimates ([Centers for Disease
-Control and Prevention, n.d.](#ref-nhanes-weights)). Survey cycle
-adjustment does not replace those design variables. A future research
-analysis would rebuild the cohort from original CDC files and use the
-correct examination weights and complex survey design. Neither the
-standard errors nor the p-values here incorporate that design.
+The teaching extract lacks survey weights, strata, and clusters. Cycle
+adjustment cannot replace them, so estimates and uncertainty do not
+incorporate the original survey design ([Centers for Disease Control and
+Prevention, n.d.](#ref-nhanes-weights)).
 
 ### Variables and missingness
 
-BMI is in kg/m². Age is in years and is top-coded at 80. `Gender` is the
-package’s binary recorded-sex variable, with female and male categories;
-the term sex below refers to that variable. `Race1` combines the
-package’s Black, Hispanic, Mexican, White, and Other categories,
-retaining its original labels. It is an adjustment variable reflecting
-demographic and social context, not a biological explanation for
-differences. Survey cycle is included as a two-level factor.
+`BPSysAve` summarizes examination systolic blood-pressure readings in
+mmHg. BMI is in kg/m². Age is top-coded at 80. `Gender` records female
+or male sex; `Race1` retains Black, Hispanic, Mexican, White, and Other
+labels.
 
-Smoking is derived before assessing complete cases: `Smoke100 == "No"`
-means never smoked 100 lifetime cigarettes, `Smoke100 == "Yes"` and
-`SmokeNow == "No"` means former smoker, and both yes means current
-smoker. The word never is shorthand for that lifetime threshold. Missing
-`SmokeNow` among never smokers is a questionnaire skip, not missing
-smoking status. This distinction avoids excluding never smokers or
-misclassifying former smokers ([Pruim 2015](#ref-nhanes-package)).
+Smoking status uses both questionnaire variables: `Smoke100 = No`
+indicates fewer than 100 lifetime cigarettes; among those answering yes,
+`SmokeNow = No` means former and yes means current smoking.
+
+“Never” below refers to the lifetime threshold. Missing `SmokeNow` for
+this group is a questionnaire skip, so it does not exclude them from
+complete cases ([Pruim 2015](#ref-nhanes-package)).
 
 Show reproducible R code
 
@@ -121,16 +104,14 @@ knitr::kable(cohort$missingness, digits = 2,
 | Smoking  |         0 |            0.00 |
 | SurveyYr |         0 |            0.00 |
 
-Missing model variables among unique participants aged 40 or older.
-Counts overlap across variables.
+Missing model variables among eligible participants; counts can overlap.
 
-The primary analysis excludes participants missing any model variable:
-137 people (4.8% of age-eligible participants). Complete-case analysis
-can be biased if completeness depends on the outcome after conditioning
-on the covariates. The following table compares retained and excluded
-participants using each available variable; the denominators for BMI and
-blood pressure are shown because they differ. No imputation assumption
-is made.
+Complete-case analysis removes 137 participants (4.8%). The comparison
+below uses available values, with separate BMI and blood-pressure
+denominators.
+
+Selection can distort the association when completeness depends on blood
+pressure after adjustment.
 
 Show reproducible R code
 
@@ -153,15 +134,13 @@ knitr::kable(selection, digits = 2)
 | Primary complete cases | 2742 | 58.44 | 51.39 | 2742 | 29.2 | 2742 | 125.65 |
 | Excluded incomplete cases | 137 | 59.36 | 57.66 | 101 | 28.8 | 30 | 126.33 |
 
-Characteristics by complete-case inclusion. Means use available values
-within each group.
+Included and excluded participants; means use available values.
 
 ## Descriptive results
 
-The BMI groups below are used to describe the sample, while regression
-retains continuous BMI. They are conventional adult screening
-categories, with boundaries at 18.5, 25, and 30 ([National Heart, Lung,
-and Blood Institute, n.d.](#ref-nhlbi-bmi)).
+BMI groups use adult screening cutoffs of 18.5, 25, and 30 ([National
+Heart, Lung, and Blood Institute, n.d.](#ref-nhlbi-bmi)). Regression
+retains continuous BMI.
 
 Show reproducible R code
 
@@ -184,8 +163,7 @@ knitr::kable(by_bmi, digits = 2)
 | 25 to \<30 | 1000 | 58.51 | 27.42 | 125.45 | 17.05 | 44.40 | 16.00 |
 | 30 or above | 1034 | 58.17 | 35.64 | 126.27 | 18.08 | 53.68 | 14.89 |
 
-Complete-case characteristics by BMI group; SBP is systolic blood
-pressure in mmHg.
+Complete-case characteristics by BMI group. SBP is in mmHg.
 
 Show reproducible R code
 
@@ -214,7 +192,7 @@ knitr::kable(categorical, digits = 1)
 | SurveyYr | 2009_10  | 1469 |    53.6 |
 | SurveyYr | 2011_12  | 1273 |    46.4 |
 
-Complete-case adjustment-variable distributions.
+Adjustment-variable distributions among complete cases.
 
 Show reproducible R code
 
@@ -230,8 +208,8 @@ ggplot(long, aes(x = Value)) +
 
 ![](nhanes_analysis_files/figure-html/distributions-1.png)
 
-Observed BMI and systolic blood pressure among complete cases. Panel
-scales differ because the units differ.
+BMI and systolic blood pressure among complete cases; panels use
+separate scales.
 
 Show reproducible R code
 
@@ -244,23 +222,23 @@ ggplot(d, aes(BMI, BPSysAve)) +
 
 ![](nhanes_analysis_files/figure-html/raw-association-1.png)
 
-Unadjusted observed association. Transparency shows overlapping
-participants; no causal interpretation is implied.
+Observed BMI and systolic blood pressure before adjustment.
 
-## Models and uncertainty
+## Models
 
-Both primary models use exactly the same complete cases:
+Both primary models use the same complete cases:
 
-\[ E(\_iX_i)=\_0+f(\_i)+ \_A_i+\_S_i+ \_R^T_i+ \_C^T_i+\_Y_i. \]
+``` math
+E(\mathrm{SBP}_i\mid X_i)=\beta_0+f(\mathrm{BMI}_i)+
+\beta_A\mathrm{Age}_i+\beta_S\mathrm{Sex}_i+
+\boldsymbol\beta_R^T\mathrm{Race1}_i+
+\boldsymbol\beta_C^T\mathrm{Smoking}_i+\beta_Y\mathrm{Cycle}_i.
+```
 
-The linear model sets (f(b)=\_Bb). The spline model uses
-`splines::ns(BMI, df = 3)`, specifying three basis coefficients and two
-interior knots selected from empirical BMI quantiles; natural boundary
-constraints make the fitted function linear beyond the boundary knots
-([R Core Team, n.d.](#ref-r-splines)). Three degrees of freedom is a
-prespecified, modest flexibility choice, not a search for a small
-p-value. Age enters linearly in the primary models; a separate
-sensitivity model allows a three-degree-of-freedom age spline.
+The linear model sets $`f(b)=\beta_Bb`$. The prespecified spline uses
+`ns(BMI, df = 3)`: three basis coefficients, two knots at BMI quantiles,
+and linear tails ([R Core Team, n.d.](#ref-r-splines)). A sensitivity
+model also gives age a three-degree-of-freedom spline.
 
 Show reproducible R code
 
@@ -284,18 +262,13 @@ fit$models$spline$call
     stats::lm(formula = BPSysAve ~ splines::ns(BMI, df = spline_df) +
         Age + Gender + Race1 + Smoking + SurveyYr, data = d, na.action = stats::na.fail)
 
-AIC compares Gaussian likelihoods on the same records; smaller values
-indicate better penalized in-sample fit, rather than demonstrated
-predictive performance on new participants. The nested F-test compares
-the linear and spline BMI terms under independent, constant-variance
-errors. Since these assumptions are imperfect, HC3 sandwich covariance
-is also used for the reported coefficient and curve intervals and for
-joint Wald tests ([Zeileis and Lumley, n.d.](#ref-sandwich-hc3)). HC3
-allows unequal residual variance and adjusts for leverage; it does not
-recover the survey design or remove confounding. The asymptotic HC3
-nonlinearity test jointly tests the two spline directions orthogonal to
-a straight line; it does not equate an arbitrary spline coefficient with
-curvature.
+Smaller AIC indicates better penalized fit on the observed data. The
+nested F-test assumes independent, constant-variance errors.
+
+HC3 covariance allows unequal variance and accounts for leverage
+([Zeileis and Lumley, n.d.](#ref-sandwich-hc3)). It supplies coefficient
+and curve intervals and joint Wald tests. The nonlinearity test covers
+the spline’s two departures from a straight line.
 
 Show reproducible R code
 
@@ -311,14 +284,12 @@ knitr::kable(fit$comparison, digits = c(0, 0, 0, 2, 3, 2))
 | BMI spline by sex   | 2742 |         17 | 23421.49 |              0.144 |      0.00 |
 | BMI and age splines | 2742 |         16 | 23431.48 |              0.141 |      9.99 |
 
-Models fitted to the same complete cases. Parameter counts include the
-residual variance; delta AIC is relative to the smallest AIC among all
-four models. The last two models are exploratory sensitivities.
+Same-sample model comparison. Parameters include residual variance;
+delta AIC uses the best of all four models. The last two are
+sensitivities.
 
-The primary spline reduces AIC by just 0.24 and adds two mean-model
-parameters. Its conventional nested F-test has F = 2.11 on 2 and 2729
-degrees of freedom, p=0.121; the HC3 Wald p-value is 0.508. The evidence
-does not justify a strong claim of a common nonlinear relationship.
+The spline reduces AIC by 0.24, adding two parameters. The nested test
+gives F = 2.11 (2, 2729 df), p=0.121; HC3 gives p = 0.508.
 
 Show reproducible R code
 
@@ -332,27 +303,21 @@ knitr::kable(fit$robust_tests, digits = c(0, 2, 0, 4))
 | BMI nonlinearity  |        1.35 |   2 |  0.5082 |
 | BMI spline by sex |       11.04 |   3 |  0.0115 |
 
-HC3 joint Wald tests; these approximate tests do not account for the
-original survey design.
+HC3 joint Wald tests.
 
-The adjusted straight-line association is 0.138 mmHg per BMI unit (95%
-HC3 interval 0.020 to 0.255). Multiplying that coefficient by five gives
-0.69 mmHg per five-unit BMI difference, with interval 0.10 to 1.27. This
-is a small adjusted average association relative to individual residual
-variability, not a weight-change effect or a prediction for an
-individual.
+The linear association is 0.138 mmHg per BMI unit (95% HC3 CI 0.020 to
+0.255). This equals 0.69 mmHg per five units (CI 0.10 to 1.27).
 
 ### Adjusted curves
 
-For each plotted BMI, predictions replace all participants’ BMI with
-that value, keep their other observed covariates, and average the fitted
-means. This standardizes both models to the same observed case mix.
-Confidence intervals use the averaged model-design vector and HC3
-covariance, conditional on that case mix. They describe uncertainty in
-an average fitted mean, not the spread of an individual’s future blood
-pressure. The plot is restricted to the 1st–99th BMI percentiles to
-avoid emphasizing sparse extremes; every observation is still used for
-fitting.
+Each curve averages fitted means after setting everyone’s BMI to the
+plotted value while retaining their other covariates.
+
+Pointwise HC3 intervals describe uncertainty in that mean conditional on
+this case mix, rather than individual prediction intervals.
+
+Plots show the 1st–99th BMI percentiles to avoid sparse extremes. All
+observations remain in model fitting.
 
 Show reproducible R code
 
@@ -371,8 +336,8 @@ ggplot(curve, aes(BMI, estimate, color = model, fill = model)) +
 
 ![](nhanes_analysis_files/figure-html/adjusted-curves-1.png)
 
-Case-mix-standardized fitted systolic BP with pointwise 95% HC3
-intervals. The same case mix is used for both models.
+Adjusted mean systolic BP with pointwise 95% HC3 intervals, using the
+same case mix.
 
 Show reproducible R code
 
@@ -390,8 +355,8 @@ knitr::kable(selected[c("BMI", "estimate", "lower", "upper")], digits = 2)
 |  35 |   125.83 | 124.54 | 127.11 |
 |  40 |   126.87 | 125.37 | 128.38 |
 
-Standardized spline-model means and pointwise 95% HC3 intervals at
-selected BMI values.
+Adjusted spline-model means and 95% HC3 intervals at selected BMI
+values.
 
 ## Diagnostics and sensitivity analyses
 
@@ -412,9 +377,7 @@ qqline(rstandard(fit$models$spline), col = "#B6552F", lwd = 2)
 
 ![](nhanes_analysis_files/figure-html/residual-diagnostics-1.png)
 
-Primary spline residuals versus fitted means and a normal Q–Q plot.
-Curvature, changing spread, and tail deviations challenge a simple
-constant-variance normal-error interpretation.
+Primary spline residuals and normal Q–Q plot.
 
 Show reproducible R code
 
@@ -437,14 +400,12 @@ knitr::kable(fit$diagnostics, digits = 3)
 | interaction | 17.265 | 0.172 | 139 | 0.335 |
 | age_spline | 17.299 | 0.173 | 149 | 0.283 |
 
-Residual scale, influence, and leverage. Cook’s distance \>4/n is a
-screening heuristic, not an automatic exclusion rule.
+Residual scale, influence, and leverage. Cook’s distance \>4/n flags
+records for inspection.
 
-The spline’s residual standard deviation is 17.31 mmHg and its adjusted
-(R^2) is 0.140, so most individual variation is unexplained. The Q–Q
-plot has tail deviations; the scatterplot and influence summary also
-motivate robust uncertainty and checking the stability of the fitted
-shape.
+Residual SD is 17.31 mmHg and adjusted $`R^2`$ is 0.140: most individual
+variation remains unexplained. Q–Q tail deviations and influential
+records warrant sensitivity checks.
 
 Show reproducible R code
 
@@ -459,17 +420,14 @@ ggplot(influence, aes(BMI, Cook)) +
 
 ![](nhanes_analysis_files/figure-html/influence-plot-1.png)
 
-Influence against BMI for the primary spline model. One extremely high
-BMI has much greater influence than most observations.
+Primary spline influence by BMI; the dashed line marks Cook’s distance =
+4/n.
 
-### Influence and age specification
+### Influence and age
 
-As a diagnostic sensitivity, the model is refitted after removing only
-the participant with the largest Cook’s distance in the primary spline
-model. The primary analysis retains that participant: this check is
-data-driven, does not establish that the observation is erroneous, and
-is not a new preferred model. Spline knots are recalculated in the
-reduced cohort, as in the original fitting function.
+One sensitivity refits the models without the participant having the
+largest spline Cook’s distance, recalculating knots. The primary fit
+retains this record; high influence alone does not establish an error.
 
 Show reproducible R code
 
@@ -491,31 +449,27 @@ knitr::kable(sensitivity, digits = 3)
 | Primary | 2742 | 0.138 | 0.020 | 0.255 | 0.237 | 0.508 |
 | One_influential_record_removed | 2741 | 0.147 | 0.028 | 0.265 | 5.255 | 0.060 |
 
-Exploratory influence sensitivity. Positive AIC improvement favors
-spline over linear within the stated sample; AIC values are not compared
-across different samples.
+Influence sensitivity. Positive AIC improvement favors the spline within
+each sample; AIC is not compared across samples.
 
-The removed observation has BMI 81.25 and systolic BP 111 mmHg. Its
-removal changes the spline’s AIC advantage from 0.24 to 5.26, and the
-HC3 nonlinearity p-value from 0.508 to 0.060. The positive linear
-association is more stable than the evidence about curvature. This
-sensitivity cautions against describing a precise nonlinear
-dose-response curve.
+The removed record has BMI 81.25 and systolic BP 111 mmHg. Its removal
+changes the spline’s AIC advantage from 0.24 to 5.26.
 
-Allowing age to be nonlinear gives AIC 23431.48, compared with 23433.14
-for linear age and spline BMI. The modest fit difference reinforces that
-age specification is a limitation rather than establishing a single
-correct adjustment model.
+The HC3 nonlinearity p-value changes from 0.508 to 0.060. The positive
+linear association is more stable than the evidence for curvature.
 
-### Exploratory sex interaction
+Allowing nonlinear age gives AIC 23431.48, versus 23433.14 with linear
+age: a modest improvement.
 
-The interaction model gives each recorded sex its own
-three-degree-of-freedom BMI curve, while sharing other coefficients. It
-lowers AIC by 11.65 compared with the common spline. Its conventional
-three-degree-of-freedom interaction F-test has p\<0.001; the joint HC3
-Wald test has p=0.011. This is exploratory evidence of heterogeneity,
-not confirmation after multiple testing. In particular, the primary
-common curve could obscure sex-specific patterns.
+### Sex interaction
+
+The interaction model fits a separate BMI spline for each recorded sex,
+sharing other coefficients. AIC falls by 11.65 relative to the common
+spline.
+
+The three-degree-of-freedom F-test gives p\<0.001; HC3 gives p=0.011.
+This exploratory comparison suggests sex differences but is not adjusted
+for multiple testing.
 
 Show reproducible R code
 
@@ -536,90 +490,36 @@ ggplot(sex_curves, aes(BMI, estimate, color = Sex, fill = Sex)) +
 
 ![](nhanes_analysis_files/figure-html/sex-interaction-1.png)
 
-Exploratory sex-specific curves with pointwise 95% HC3 intervals. Age,
-race/ethnicity, smoking, and cycle are standardized to the same overall
-complete-case distribution.
+Sex-specific curves with pointwise 95% HC3 intervals, using the same
+age, race/ethnicity, smoking, and cycle distribution.
 
 ## Interpretation and limitations
 
-In this deduplicated educational cohort, higher BMI has a small positive
-adjusted straight-line association with systolic blood pressure. The
-prespecified common spline provides little primary evidence of
-improvement. Exploratory interaction results and influence sensitivity
-suggest that a single curve is an incomplete description and that its
-curvature is uncertain.
+Higher BMI has a small positive adjusted linear association with
+systolic blood pressure. The common spline adds little in the primary
+comparison; sex-specific patterns and influence sensitivity make its
+curvature uncertain.
 
-The cross-sectional measurements cannot establish temporal order or a
-weight-loss effect. Blood-pressure medication, diet, kidney disease,
-physical activity, socioeconomic conditions, and other omitted variables
-may affect both BMI and blood pressure. Treatment can lower observed
-blood pressure even among people at higher underlying risk. Age
-top-coding, coarse race/ethnicity categories, and binary recorded sex
-limit adjustment. The small lowest-BMI group and sparse upper tail limit
-curve precision. Complete-case selection may introduce bias. All model
-comparisons are in-sample; no external predictive validity is
-demonstrated. Most fundamentally, removing resampling duplicates and
-omitting the original survey design means these results and intervals
-must remain descriptions of a teaching dataset.
+Cross-sectional measurements cannot establish a weight-change effect.
+Medication, diet, kidney disease, activity, and socioeconomic conditions
+may confound the association.
 
-## Reproduce this article and AI disclosure
+Treatment can also lower measured blood pressure in higher-risk
+participants.
 
-The analysis is deterministic and uses
-[`prepare_nhanes()`](https://elnchen.github.io/finalproject/reference/prepare_nhanes.md),
-[`fit_nhanes_models()`](https://elnchen.github.io/finalproject/reference/fit_nhanes_models.md),
-and
-[`predict_nhanes()`](https://elnchen.github.io/finalproject/reference/predict_nhanes.md)
-from this package. Expanding the code panels shows every table and
-figure calculation. All reported numerical results are generated at
-rendering time, with no hand-entered estimates. Unit tests check
-participant deduplication, the smoking skip pattern, common model
-samples, the nonlinearity and interaction test dimensions, and
-prediction consistency with the stored spline basis.
+Complete-case selection may bias results. Age top-coding, broad
+race/ethnicity categories, and binary recorded sex limit adjustment.
+Sparse BMI tails limit curve precision.
 
-OpenAI Codex provided substantial assistance with analysis design,
-implementation, testing, literature lookup, interpretation, and article
-drafting. This statement does not claim independent student
-verification. The [AI assistance
-record](https://elnchen.github.io/finalproject/articles/ai-disclosure.md)
-describes the assistance and the review still needed before submission.
+Fit comparisons are in-sample, without external predictive validation.
 
-Show reproducible R code
+Deduplication and unavailable survey-design information restrict
+interpretation to this teaching sample.
 
-``` r
+## Reproduce
 
-sessionInfo()
-```
-
-    R version 4.3.2 (2023-10-31)
-    Platform: aarch64-apple-darwin20 (64-bit)
-    Running under: macOS 15.6.1
-
-    Matrix products: default
-    BLAS:   /Library/Frameworks/R.framework/Versions/4.3-arm64/Resources/lib/libRblas.0.dylib
-    LAPACK: /Library/Frameworks/R.framework/Versions/4.3-arm64/Resources/lib/libRlapack.dylib;  LAPACK version 3.11.0
-
-    locale:
-    [1] C.UTF-8/C.UTF-8/C.UTF-8/C/C.UTF-8/C.UTF-8
-
-    time zone: America/New_York
-    tzcode source: internal
-
-    attached base packages:
-    [1] stats     graphics  grDevices utils     datasets  methods   base
-
-    other attached packages:
-    [1] ggplot2_3.5.2      finalproject_0.1.0
-
-    loaded via a namespace (and not attached):
-     [1] vctrs_0.6.5        cli_3.6.5          knitr_1.48         rlang_1.1.6
-     [5] xfun_0.47          generics_0.1.3     jsonlite_2.0.0     labeling_0.4.3
-     [9] glue_1.8.0         htmltools_0.5.8.1  scales_1.4.0       fansi_1.0.6
-    [13] rmarkdown_2.28     grid_4.3.2         evaluate_1.0.5     tibble_3.2.1
-    [17] fastmap_1.2.0      yaml_2.3.10        lifecycle_1.0.4    compiler_4.3.2
-    [21] dplyr_1.1.4        RColorBrewer_1.1-3 pkgconfig_2.0.3    farver_2.1.2
-    [25] digest_0.6.35      R6_2.6.1           tidyselect_1.2.1   utf8_1.2.4
-    [29] splines_4.3.2      pillar_1.9.0       magrittr_2.0.3     withr_3.0.2
-    [33] tools_4.3.2        gtable_0.3.6      
+Run `Rscript reproduce.R` from the repository root. Expand the code
+panels for table and figure calculations.
 
 ## References
 
