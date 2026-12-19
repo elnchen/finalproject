@@ -12,21 +12,24 @@ navbar:
       text: Overview
       href: index.html
     articles:
-      text: Analyses
+      text: Articles
       menu:
-        - text: BMI and blood pressure
+        - text: Research studies
+        - text: BMI and systolic blood pressure after age 40
           href: articles/nhanes_analysis.html
-        - text: Water systems and outbreak size
+        - text: Water systems and the size of reported drinking water outbreaks
           href: articles/waterborne_analysis.html
-        - text: Original proposal
+        - text: "-----"
+        - text: Project proposal
+        - text: BST260 Final Project Proposal
           href: articles/proposal.html
 articles:
-  - title: Public health analyses
+  - title: Research studies
     navbar: ~
     contents:
       - nhanes_analysis
       - waterborne_analysis
-  - title: Project documentation
+  - title: Project proposal
     navbar: ~
     contents:
       - proposal

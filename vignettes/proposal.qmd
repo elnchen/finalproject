@@ -83,4 +83,4 @@ Trials linking weight reduction to lower blood pressure motivate the BMI questio
 
 CDC drinking-water surveillance motivates the outbreak analysis and describes differences in water systems, pathogens, and reporting [@kunz2024].
 
-## References
+## Bibliography {#references}

@@ -232,4 +232,4 @@ Broad periods and regions leave residual confounding; reports within states may 
 
 Without counts of exposed people or systems at risk, these data cannot establish incidence, individual illness risk, or the effect of changing a water system.
 
-## References
+## Bibliography {#references}
